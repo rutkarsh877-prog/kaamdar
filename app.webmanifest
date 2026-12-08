@@ -1,0 +1,24 @@
+{
+  "name": "KAAM DAAR",
+  "short_name": "KAAM DAAR",
+  "description": "Hunar se rozgaar tak — कामगार और ठेकेदार प्लेटफ़ॉर्म",
+  "lang": "hi-IN",
+  "start_url": "/preview.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f6ef",
+  "theme_color": "#152b49",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
