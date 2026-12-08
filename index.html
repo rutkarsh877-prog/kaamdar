@@ -186,13 +186,22 @@ button.ghost{background:linear-gradient(135deg,#f8fafc,#edf1f5);color:#35465b;bo
 }
 @media(prefers-reduced-motion:reduce){.job:hover,button:hover{transform:none}}
 
+
+/* Premium illustrated worker mascot */
+.hero-art:before{content:none!important}
+.hero-art{display:grid;place-items:center}
+.hero-mascot{position:absolute;width:min(94%,190px);height:95%;right:1%;bottom:0;filter:drop-shadow(0 12px 8px #24364a38);animation:mascotFloat 3.6s ease-in-out infinite}
+#dashboard .dash-hero .dash-worker{width:104px;height:120px;right:10px;bottom:13px;font-size:0;display:grid;place-items:center}
+#dashboard .dash-hero .dash-worker svg{width:100%;height:100%;filter:drop-shadow(0 7px 5px #24364a35)}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-6px) rotate(.5deg)}}
+@media(max-width:440px){.hero-mascot{width:104%;right:-3%}#dashboard .dash-hero .dash-worker{width:88px;height:108px;right:5px}}
 </style>
 </head>
 <body>
 <header><div class="brand">काम दार <span style="font-size:14px;color:#d5a21d">●</span></div>
 <div style="font-size:14px;margin-top:4px">Hunar se rozgaar tak</div>
 <small>A TECHZO Product · TECHZO Digital Technologies Pvt. Ltd.</small></header>
-<section class="hero" aria-label="KAAM DAAR परिचय"><div class="hero-inner"><div class="hero-copy"><span class="hero-kicker">● अमेठी · सुल्तानपुर पायलट</span><h1>हुनर को काम से जोड़ें।</h1><p>नज़दीकी काम खोजें या भरोसे से काम के लिए लोग बुलाएँ।</p></div><div class="hero-art" role="img" aria-label="निर्माण कार्य करते हुए श्रमिक"></div></div></section>
+<section class="hero" aria-label="KAAM DAAR परिचय"><div class="hero-inner"><div class="hero-copy"><span class="hero-kicker">● अमेठी · सुल्तानपुर पायलट</span><h1>हुनर को काम से जोड़ें।</h1><p>नज़दीकी काम खोजें या भरोसे से काम के लिए लोग बुलाएँ।</p></div><div class="hero-art" role="img" aria-label="सुरक्षा हेलमेट पहने कामगार का चित्र"><svg class="hero-mascot" viewBox="0 0 190 210" aria-hidden="true"><defs><linearGradient id="hmShirt" x2="0" y2="1"><stop stop-color="#47b5f0"/><stop offset="1" stop-color="#1264a9"/></linearGradient><linearGradient id="hmVest" x2="0" y2="1"><stop stop-color="#ffbd35"/><stop offset="1" stop-color="#e77a12"/></linearGradient><linearGradient id="hmHat" x2="0" y2="1"><stop stop-color="#fff28b"/><stop offset=".5" stop-color="#ffd329"/><stop offset="1" stop-color="#e4a000"/></linearGradient><radialGradient id="hmSkin" cx=".32" cy=".22"><stop stop-color="#efb88b"/><stop offset="1" stop-color="#b86d48"/></radialGradient></defs><ellipse cx="95" cy="196" rx="57" ry="9" fill="#805b1c" opacity=".22"/><path d="M43 188 Q43 129 69 119 L121 119 Q147 129 147 188Z" fill="url(#hmShirt)"/><path d="M67 123 L95 187 L123 123" fill="url(#hmVest)" stroke="#ffe26a" stroke-width="5"/><path d="M85 124 L95 169 L105 124" fill="none" stroke="#fff06a" stroke-width="9"/><path d="M53 135 Q29 145 25 172 M137 135 Q160 145 164 172" fill="none" stroke="url(#hmSkin)" stroke-width="16" stroke-linecap="round"/><circle cx="24" cy="175" r="10" fill="#b86d48"/><circle cx="165" cy="175" r="10" fill="#b86d48"/><ellipse cx="95" cy="78" rx="43" ry="49" fill="url(#hmSkin)"/><path d="M52 69 Q54 24 95 25 Q136 27 138 69 L128 56 Q95 43 62 57Z" fill="#4b3027"/><path d="M48 54 Q53 10 95 10 Q137 10 142 54Z" fill="url(#hmHat)" stroke="#d99a08" stroke-width="2"/><path d="M43 54 Q95 41 147 54 Q142 71 95 72 Q49 71 43 54Z" fill="#e6a500"/><path d="M67 28 Q95 17 123 28" stroke="#fff8c7" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="79" cy="83" rx="5" ry="6" fill="#33231e"/><ellipse cx="111" cy="83" rx="5" ry="6" fill="#33231e"/><circle cx="80" cy="81" r="1.8" fill="#fff"/><circle cx="112" cy="81" r="1.8" fill="#fff"/><path d="M80 103 Q95 116 111 102" fill="none" stroke="#713d31" stroke-width="4" stroke-linecap="round"/><path d="M142 109 L163 88 L172 96 L151 119" fill="#c4d0dc" stroke="#7b8b9b" stroke-width="2"/><path d="M151 116 L134 151" stroke="#8a5b34" stroke-width="8" stroke-linecap="round"/></svg></div></div></section>
 <main>
 <div id="notice" class="status hidden" aria-live="polite"></div>
 
@@ -217,7 +226,7 @@ button.ghost{background:linear-gradient(135deg,#f8fafc,#edf1f5);color:#35465b;bo
 </section>
 
 <section id="dashboard" class="hidden">
-<div class="dash-hero"><div class="eyebrow">KAAM DAAR · आपका कार्यक्षेत्र</div><h2 id="welcome">नमस्ते</h2><p id="roleLabel">हुनर से रोज़गार तक — आपके आसपास के काम, एक ही जगह।</p><div class="dash-worker" aria-label="काम दार का चित्र" role="img">👷🏽‍♂️</div></div>
+<div class="dash-hero"><div class="eyebrow">KAAM DAAR · आपका कार्यक्षेत्र</div><h2 id="welcome">नमस्ते</h2><p id="roleLabel">हुनर से रोज़गार तक — आपके आसपास के काम, एक ही जगह।</p><div class="dash-worker" aria-label="काम दार का चित्र" role="img"><svg viewBox="0 0 110 125" aria-hidden="true"><defs><linearGradient id="dwH" x2="0" y2="1"><stop stop-color="#fff28b"/><stop offset="1" stop-color="#e7a400"/></linearGradient><linearGradient id="dwB" x2="0" y2="1"><stop stop-color="#44b5ef"/><stop offset="1" stop-color="#1765a8"/></linearGradient></defs><ellipse cx="55" cy="119" rx="38" ry="5" fill="#24364c" opacity=".2"/><path d="M22 115 Q24 77 55 76 Q86 77 88 115Z" fill="url(#dwB)"/><path d="M45 78 L55 108 L65 78" fill="none" stroke="#ffd84a" stroke-width="7"/><ellipse cx="55" cy="49" rx="26" ry="30" fill="#bd7950"/><path d="M28 43 Q30 14 55 14 Q80 14 82 43Z" fill="url(#dwH)"/><path d="M24 43 Q55 34 86 43 Q82 53 55 54 Q28 53 24 43Z" fill="#e6a400"/><circle cx="45" cy="50" r="3.5" fill="#33231e"/><circle cx="65" cy="50" r="3.5" fill="#33231e"/><path d="M46 63 Q55 71 65 63" fill="none" stroke="#713d31" stroke-width="3" stroke-linecap="round"/></svg></div></div>
 <div class="dash-stats"><div class="dash-stat"><strong>₹0</strong><span>प्लेटफ़ॉर्म शुल्क</span></div><div class="dash-stat"><strong>7 किमी</strong><span>नज़दीकी काम</span></div><div class="dash-stat"><strong>2 जिले</strong><span>पायलट क्षेत्र</span></div></div>
 <div class="card"><div class="row" style="align-items:center"><div><h2>आपका खाता</h2><div class="muted">अमेठी और सुल्तानपुर में काम और लोगों से जुड़ें।</div></div><div style="max-width:140px"><button class="ghost" id="logout">लॉगआउट</button></div></div></div>
 <div id="contractorPanel" class="card hidden">
