@@ -3,7 +3,7 @@
   "short_name": "KAAM DAAR",
   "description": "Hunar se rozgaar tak — कामगार और ठेकेदार प्लेटफ़ॉर्म",
   "lang": "hi-IN",
-  "start_url": "/preview.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
