@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#152b49"><meta name="description" content="KAAM DAAR — कामगार और ठेकेदार को जोड़ने वाला मोबाइल प्लेटफ़ॉर्म"><link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/icons/app-icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>KAAM DAAR | TECHZO Digital Technologies Pvt. Ltd.</title>
 <style>
 :root{color-scheme:light;--navy:#10243e;--blue:#e9b72f;--blue2:#c89513;--bg:#f4f7fb;--ink:#17283f;--muted:#64748b;--line:#e1e8f2;--green:#087f5b;--amber:#ffbd3d}
@@ -92,13 +92,126 @@ header{padding:14px 15px}
 .dash-stats{gap:6px}
 .dash-stat{padding:10px 7px}
 }
+
+/* KAAM DAAR visual refresh — warm, lively, field-friendly, mobile-first */
+:root{
+ --sun:#f4bd32;--sun-deep:#d99b0b;--ink-deep:#172b45;--paper:#fffdf7;
+ --mint:#e8f5ec;--sand:#fff5d9;--shadow:0 12px 30px rgba(35,48,65,.075)
+}
+body{
+ background-color:#f7f6f0;
+ background-image:radial-gradient(rgba(207,169,76,.16) .7px,transparent .7px);
+ background-size:17px 17px
+}
+header{
+ background:linear-gradient(115deg,#fff 0%,#fffdf6 64%,#fff2c6 100%);
+ border-bottom:1px solid #f0e4c4
+}
+header .brand{font-size:27px;letter-spacing:-.8px;color:#172b45}
+header .brand:before{content:"";display:inline-block;width:10px;height:10px;margin:0 8px 2px 0;border-radius:3px 9px 3px 9px;background:linear-gradient(135deg,#ffd45b,#df9f10);box-shadow:0 2px 6px #dca51b55;transform:rotate(-12deg)}
+header>div:nth-child(2){font-weight:800;color:#8a6714;letter-spacing:.15px}
+.hero-inner{background:linear-gradient(120deg,#fff 0%,#fffdf5 55%,#fff5d9 100%);box-shadow:var(--shadow)}
+.hero-copy{padding-left:20px}
+.hero-kicker{background:#fff0b9;border:1px solid #f4dfa0;box-shadow:inset 0 1px #fff}
+.hero h1{font-weight:950}
+.hero-art{background:
+ radial-gradient(circle at 78% 24%,#fff9df 0 7%,transparent 7.5%),
+ radial-gradient(circle at 65% 85%,#f9d878 0 9%,transparent 9.5%),
+ repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 2px,transparent 2px 10px),
+ linear-gradient(145deg,#fff0b6,#efc24c 70%,#d99d1a)}
+.hero-art:before{content:"👷🏽‍♂️";font-size:clamp(62px,13vw,88px);right:11%;top:12%;filter:drop-shadow(0 9px 6px #24354b45)}
+.hero-art:after{content:"कामगारों के लिए मुफ़्त";font-size:9px;right:7px;bottom:8px;background:#fff;color:#75550c;border:1px solid #f2dfaa;box-shadow:0 4px 12px #8b641a20}
+.card{background:linear-gradient(160deg,#fff 0%,#fff 78%,#fffdf7 100%);box-shadow:var(--shadow);border-color:#eee8d9}
+#auth h2:before,#profileSetup h2:before{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:7px;border-radius:10px;background:#fff3ca;font-size:17px;vertical-align:middle}
+#auth h2:before{content:"📱"}
+#profileSetup h2:before{content:"🧰"}
+label{color:#263b55;font-size:13px}
+input,select,textarea{background:#fffefa;border-color:#e4dfd3;border-radius:13px;min-height:47px;box-shadow:inset 0 1px 2px #182b4308}
+textarea{min-height:74px}
+button{
+ min-height:48px;border-radius:14px;padding:12px 16px;
+ background:linear-gradient(135deg,#ffd45b 0%,#f1b92d 60%,#e6a916 100%);
+ color:#352707;box-shadow:0 5px 0 #d39a18,0 9px 18px #c8951326;
+ font-weight:850;letter-spacing:.05px
+}
+button:hover{background:linear-gradient(135deg,#ffdc78,#e9ad1e);transform:translateY(-1px)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #d39a18,0 4px 9px #c8951320}
+button.secondary{background:linear-gradient(135deg,#fff8e2,#ffefbd);color:#654b0b;border:1px solid #f0dda5;box-shadow:0 3px 0 #ead79f}
+button.ghost{background:linear-gradient(135deg,#f8fafc,#edf1f5);color:#35465b;border:1px solid #e2e8f0;box-shadow:0 3px 0 #dfe5eb}
+#sendOtp:before{content:"✉  "}#verifyOtp:before{content:"🔐  "}#getLocation:before{content:"📍  "}#saveProfile:before{content:"✓  "}
+#useJobLocation:before{content:"📍  "}#postJob:before{content:"＋  "}#refreshJobs:before{content:"↻  "}#logout:before{content:"↪  "}
+.tabs{padding:5px;border-radius:15px;background:#f8f4e8;border:1px solid #eee5d2}
+.tabs button{min-height:44px;border-radius:11px;background:transparent}
+.tabs button.active{background:linear-gradient(135deg,#ffdc79,#f0b92d);box-shadow:0 3px 9px #bd8c2030;color:#3b2c08}
+.status{border-radius:14px;box-shadow:0 4px 14px #26364a08}
+.job{
+ position:relative;overflow:hidden;padding:15px 15px 14px 17px;
+ border:1px solid #ece6d9;border-radius:17px;
+ background:linear-gradient(145deg,#fff 0%,#fff 72%,#fffaf0 100%);
+ box-shadow:0 6px 18px #26364a0a;transition:transform .18s,box-shadow .18s
+}
+.job:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#ffd45b,#e6a916)}
+.job:hover{transform:translateY(-2px);box-shadow:0 12px 24px #26364a12}
+.job h3{font-size:16px;color:#1a304c}
+.job .pay{display:inline-block;padding:5px 10px;border-radius:10px;background:#eaf7ed;color:#08764f;font-size:20px}
+.pill{background:#fff4cf;border:1px solid #f3e4b5;color:#73570d;padding:5px 9px}
+.job button{width:100%}
+.job a{padding:8px 10px;border-radius:9px;background:#eef5ff;color:#285b91;text-decoration:none}
+#dashboard .dash-hero{
+ background:
+ radial-gradient(circle at 92% 16%,rgba(255,255,255,.8) 0 4%,transparent 4.5%),
+ repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 2px,transparent 2px 12px),
+ linear-gradient(115deg,#fffef9 0%,#fff2c4 62%,#f2c84e 100%);
+ border-radius:22px;box-shadow:0 12px 28px #8e6c1916
+}
+#dashboard .dash-hero .dash-worker{font-size:60px;filter:drop-shadow(0 8px 6px #061a3840)}
+.dash-stat{background:linear-gradient(155deg,#fff,#fffdf7);border-radius:16px;box-shadow:0 5px 15px #26364a08}
+.dash-stat:nth-child(1) strong{color:#07845b}
+.dash-stat:nth-child(2) strong{color:#b47d09}
+.dash-stat:nth-child(3) strong{color:#315d91}
+#dashboard>.card h2{gap:9px}
+#dashboard>.card h2:before{content:"";width:5px;height:23px;border-radius:8px;background:linear-gradient(#ffdb73,#e9aa1c)}
+#contractorPanel h2:after{content:"🦺";font-size:19px;margin-left:auto}
+#listHeading:after{content:"📍";font-size:17px;margin-left:auto}
+#myApplications:empty:after{content:"अभी कोई आवेदन नहीं";color:#7b8797}
+.footer{background:linear-gradient(180deg,transparent,#f1eee5);margin-top:18px}
+@media(max-width:440px){
+ header .brand{font-size:25px}
+ .hero-inner{border-radius:19px}
+ .hero-copy{padding-left:13px}
+ .hero-art:before{font-size:60px;right:7%}
+ button{min-height:49px}
+ .job{padding:14px 12px 13px 15px}
+ #dashboard .dash-hero .dash-worker{font-size:53px}
+}
+@media(prefers-reduced-motion:reduce){.job:hover,button:hover{transform:none}}
+
+
+/* Premium illustrated worker mascot */
+.hero-art:before{content:none!important}
+.hero-art{display:grid;place-items:center}
+.hero-mascot{position:absolute;width:min(94%,190px);height:95%;right:1%;bottom:0;filter:drop-shadow(0 12px 8px #24364a38);animation:mascotFloat 3.6s ease-in-out infinite}
+#dashboard .dash-hero .dash-worker{width:104px;height:120px;right:10px;bottom:13px;font-size:0;display:grid;place-items:center}
+#dashboard .dash-hero .dash-worker svg{width:100%;height:100%;filter:drop-shadow(0 7px 5px #24364a35)}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-6px) rotate(.5deg)}}
+@media(max-width:440px){.hero-mascot{width:104%;right:-3%}#dashboard .dash-hero .dash-worker{width:88px;height:108px;right:5px}}
+
+/* Worker skill cards: crisp vector artwork, distinct trade colors, tappable selection */
+.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
+.skill-card{min-width:0;margin:0;padding:8px;border:1px solid #eee5d2;border-radius:17px;background:linear-gradient(150deg,#fff,#fffaf0);color:#172b45;box-shadow:0 6px 17px #26364a0b;text-align:left;overflow:hidden}
+.skill-card.selected{border:2px solid #e8b22b;background:#fff8df;box-shadow:0 0 0 3px #f4d77b55,0 8px 20px #26364a10}
+.skill-art{height:132px;border-radius:13px;overflow:hidden;display:grid;place-items:center;background:#fff7e7}
+.skill-art svg{width:100%;height:100%;display:block}
+.skill-caption{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 3px 3px;font-weight:900;font-size:14px}
+.skill-caption small{font-size:10px;color:#8c6812;background:#fff0bf;border-radius:20px;padding:4px 7px;white-space:nowrap}
+@media(max-width:440px){.skill-art{height:120px}.skill-caption{font-size:13px}}
 </style>
 </head>
 <body>
 <header><div class="brand">काम दार <span style="font-size:14px;color:#d5a21d">●</span></div>
 <div style="font-size:14px;margin-top:4px">Hunar se rozgaar tak</div>
 <small>A TECHZO Product · TECHZO Digital Technologies Pvt. Ltd.</small></header>
-<section class="hero" aria-label="KAAM DAAR परिचय"><div class="hero-inner"><div class="hero-copy"><span class="hero-kicker">● अमेठी · सुल्तानपुर पायलट</span><h1>हुनर को काम से जोड़ें।</h1><p>नज़दीकी काम खोजें या भरोसे से काम के लिए लोग बुलाएँ।</p></div><div class="hero-art" role="img" aria-label="निर्माण कार्य करते हुए श्रमिक"></div></div></section>
+<section class="hero" aria-label="KAAM DAAR परिचय"><div class="hero-inner"><div class="hero-copy"><span class="hero-kicker">● अमेठी · सुल्तानपुर पायलट</span><h1>हुनर को काम से जोड़ें।</h1><p>नज़दीकी काम खोजें या भरोसे से काम के लिए लोग बुलाएँ।</p></div><div class="hero-art" role="img" aria-label="सुरक्षा हेलमेट पहने कामगार का चित्र"><svg class="hero-mascot" viewBox="0 0 190 210" aria-hidden="true"><defs><linearGradient id="hmShirt" x2="0" y2="1"><stop stop-color="#47b5f0"/><stop offset="1" stop-color="#1264a9"/></linearGradient><linearGradient id="hmVest" x2="0" y2="1"><stop stop-color="#ffbd35"/><stop offset="1" stop-color="#e77a12"/></linearGradient><linearGradient id="hmHat" x2="0" y2="1"><stop stop-color="#fff28b"/><stop offset=".5" stop-color="#ffd329"/><stop offset="1" stop-color="#e4a000"/></linearGradient><radialGradient id="hmSkin" cx=".32" cy=".22"><stop stop-color="#efb88b"/><stop offset="1" stop-color="#b86d48"/></radialGradient></defs><ellipse cx="95" cy="196" rx="57" ry="9" fill="#805b1c" opacity=".22"/><path d="M43 188 Q43 129 69 119 L121 119 Q147 129 147 188Z" fill="url(#hmShirt)"/><path d="M67 123 L95 187 L123 123" fill="url(#hmVest)" stroke="#ffe26a" stroke-width="5"/><path d="M85 124 L95 169 L105 124" fill="none" stroke="#fff06a" stroke-width="9"/><path d="M53 135 Q29 145 25 172 M137 135 Q160 145 164 172" fill="none" stroke="url(#hmSkin)" stroke-width="16" stroke-linecap="round"/><circle cx="24" cy="175" r="10" fill="#b86d48"/><circle cx="165" cy="175" r="10" fill="#b86d48"/><ellipse cx="95" cy="78" rx="43" ry="49" fill="url(#hmSkin)"/><path d="M52 69 Q54 24 95 25 Q136 27 138 69 L128 56 Q95 43 62 57Z" fill="#4b3027"/><path d="M48 54 Q53 10 95 10 Q137 10 142 54Z" fill="url(#hmHat)" stroke="#d99a08" stroke-width="2"/><path d="M43 54 Q95 41 147 54 Q142 71 95 72 Q49 71 43 54Z" fill="#e6a500"/><path d="M67 28 Q95 17 123 28" stroke="#fff8c7" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="79" cy="83" rx="5" ry="6" fill="#33231e"/><ellipse cx="111" cy="83" rx="5" ry="6" fill="#33231e"/><circle cx="80" cy="81" r="1.8" fill="#fff"/><circle cx="112" cy="81" r="1.8" fill="#fff"/><path d="M80 103 Q95 116 111 102" fill="none" stroke="#713d31" stroke-width="4" stroke-linecap="round"/><path d="M142 109 L163 88 L172 96 L151 119" fill="#c4d0dc" stroke="#7b8b9b" stroke-width="2"/><path d="M151 116 L134 151" stroke="#8a5b34" stroke-width="8" stroke-linecap="round"/></svg></div></div></section>
 <main>
 <div id="notice" class="status hidden" aria-live="polite"></div>
 
@@ -107,12 +220,10 @@ header{padding:14px 15px}
 <p class="muted">अपने मोबाइल नंबर से सुरक्षित रूप से लॉगिन करें।</p>
 <label>मोबाइल नंबर (भारत)</label><input id="phone" type="tel" placeholder="+91 9876543210" autocomplete="tel">
 <button id="sendOtp">OTP भेजें</button>
-<button id="openDemo" class="secondary" type="button">ऐप देखें</button>
 
 <div id="otpBox" class="hidden"><label>SMS में आया OTP</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="6 अंकों का OTP"><button id="verifyOtp">लॉगिन करें</button></div>
 </section>
 
-<section id="demoRole" class="card hidden"><h2>आप कैसे आगे बढ़ना चाहते हैं?</h2><p class="muted">अपनी भूमिका चुनें।</p><div class="tabs"><button id="demoWorker" type="button">काम दार के रूप में देखें</button><button id="demoContractor" type="button">ठेकेदार के रूप में देखें</button></div></section>
 <section id="profileSetup" class="card hidden">
 <h2>अपनी जानकारी भरें</h2><p class="muted">शुरू करने के लिए सिर्फ जरूरी जानकारी। लोकेशन काम खोजने के लिए उपयोग होगी।</p>
 <label>आप कौन हैं?</label><div class="tabs"><button type="button" class="active" data-role-choice="worker">काम दार</button><button type="button" data-role-choice="contractor">ठेकेदार</button></div>
@@ -125,8 +236,9 @@ header{padding:14px 15px}
 </section>
 
 <section id="dashboard" class="hidden">
-<div class="dash-hero"><div class="eyebrow">KAAM DAAR · आपका कार्यक्षेत्र</div><h2 id="welcome">नमस्ते</h2><p id="roleLabel">हुनर से रोज़गार तक — आपके आसपास के काम, एक ही जगह।</p><div class="dash-worker" aria-label="काम दार का चित्र" role="img">👷🏽‍♂️</div></div>
-<div class="dash-stats"><div class="dash-stat"><strong>₹0</strong><span>प्लेटफ़ॉर्म शुल्क</span></div><div class="dash-stat"><strong>10 किमी</strong><span>नज़दीकी काम</span></div><div class="dash-stat"><strong>2 जिले</strong><span>पायलट क्षेत्र</span></div></div>
+<div class="dash-hero"><div class="eyebrow">KAAM DAAR · आपका कार्यक्षेत्र</div><h2 id="welcome">नमस्ते</h2><p id="roleLabel">हुनर से रोज़गार तक — आपके आसपास के काम, एक ही जगह।</p><div class="dash-worker" aria-label="काम दार का चित्र" role="img"><svg viewBox="0 0 110 125" aria-hidden="true"><defs><linearGradient id="dwH" x2="0" y2="1"><stop stop-color="#fff28b"/><stop offset="1" stop-color="#e7a400"/></linearGradient><linearGradient id="dwB" x2="0" y2="1"><stop stop-color="#44b5ef"/><stop offset="1" stop-color="#1765a8"/></linearGradient></defs><ellipse cx="55" cy="119" rx="38" ry="5" fill="#24364c" opacity=".2"/><path d="M22 115 Q24 77 55 76 Q86 77 88 115Z" fill="url(#dwB)"/><path d="M45 78 L55 108 L65 78" fill="none" stroke="#ffd84a" stroke-width="7"/><ellipse cx="55" cy="49" rx="26" ry="30" fill="#bd7950"/><path d="M28 43 Q30 14 55 14 Q80 14 82 43Z" fill="url(#dwH)"/><path d="M24 43 Q55 34 86 43 Q82 53 55 54 Q28 53 24 43Z" fill="#e6a400"/><circle cx="45" cy="50" r="3.5" fill="#33231e"/><circle cx="65" cy="50" r="3.5" fill="#33231e"/><path d="M46 63 Q55 71 65 63" fill="none" stroke="#713d31" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+<div class="dash-stats"><div class="dash-stat"><strong>₹0</strong><span>प्लेटफ़ॉर्म शुल्क</span></div><div class="dash-stat"><strong>7 किमी</strong><span>नज़दीकी काम</span></div><div class="dash-stat"><strong>2 जिले</strong><span>पायलट क्षेत्र</span></div></div>
+<div class="card" id="workerSkillGallery"><h2>अपना हुनर चुनें</h2><p class="muted">हर काम की अलग साफ़ illustration चुनें। एक से ज़्यादा हुनर भी चुन सकते हैं।</p><div class="skill-grid" id="skillCards"></div></div>
 <div class="card"><div class="row" style="align-items:center"><div><h2>आपका खाता</h2><div class="muted">अमेठी और सुल्तानपुर में काम और लोगों से जुड़ें।</div></div><div style="max-width:140px"><button class="ghost" id="logout">लॉगआउट</button></div></div></div>
 <div id="contractorPanel" class="card hidden">
 <h2>नया काम डालें</h2>
@@ -141,41 +253,69 @@ header{padding:14px 15px}
 <button id="useJobLocation" class="secondary">मेरी वर्तमान जगह को काम की जगह रखें</button>
 <button id="postJob">काम पोस्ट करें</button>
 </div>
-<div class="card"><h2 id="listHeading">आपके आसपास के काम</h2><div class="muted">10 किमी के भीतर खुले काम। दूरी सीधी GPS दूरी है; सड़क का रास्ता अलग हो सकता है।</div><button id="refreshJobs" class="secondary">काम ताज़ा करें</button><div id="jobsList"><p class="muted">काम देखने के लिए लोकेशन की अनुमति दें और प्रोफाइल में लोकेशन सेव करें।</p></div></div>
+<div class="card"><h2 id="listHeading">आपके आसपास के काम</h2><div class="muted">7 किमी के भीतर खुले काम। दूरी सीधी GPS दूरी है; सड़क का रास्ता अलग हो सकता है।</div><button id="refreshJobs" class="secondary">काम ताज़ा करें</button><div id="jobsList"><p class="muted">काम देखने के लिए लोकेशन की अनुमति दें और प्रोफाइल में लोकेशन सेव करें।</p></div></div>
 <div class="card"><h2>मेरे काम / आवेदन</h2><div id="myApplications" class="muted">लोड हो रहा है…</div></div>
 </section>
-<div class="footer">₹0 प्लेटफ़ॉर्म शुल्क · काम शुरू करने से पहले मजदूरी और जगह की पुष्टि करें।<br>A TECHZO Product · TECHZO Digital Technologies Pvt. Ltd.</div>
+<button id="installApp" class="secondary hidden" type="button">ऐप इंस्टॉल करें</button><div class="footer">₹0 प्लेटफ़ॉर्म शुल्क · काम शुरू करने से पहले मजदूरी और जगह की पुष्टि करें।<br>A TECHZO Product · TECHZO Digital Technologies Pvt. Ltd.</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
+let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installApp");if(b)b.classList.remove("hidden");});const installButton=document.getElementById("installApp");if(installButton)installButton.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.classList.add("hidden");});
+</script>
 <script>
+function characterSvg(kind){
+const p={mason:['#f49a32','#c96520','#e06b2d'],plumber:['#2387c9','#155a9b','#54c3df'],electrician:['#f0a82c','#c77a12','#d64b3d'],painter:['#9870d0','#6845a8','#39b8d1'],labour:['#27966f','#17684d','#f0c34a']}[kind]||['#27966f','#17684d','#f0c34a'];
+const id='kd-'+kind;
+let tool='';
+if(kind==='mason')tool='<path d="M337 300l69-91 17 13-65 96-21 5z" fill="#98603c"/><path d="M392 194l25-27 35 25-24 29z" fill="#aab9c9" stroke="#68798b" stroke-width="7"/><path d="M90 355h104v35H90zM82 397h112v34H82z" fill="#d9672e" stroke="#a84620" stroke-width="7"/>';
+if(kind==='plumber')tool='<path d="M365 276l62-62 23 23-62 62z" fill="#8797aa"/><path d="M400 193l34-34 39 39-34 34z" fill="#b8c5d3" stroke="#68798b" stroke-width="8"/><path d="M420 300c33-25 54 11 29 35-18 17-41 2-29-17" fill="none" stroke="#48b9d8" stroke-width="13" stroke-linecap="round"/>';
+if(kind==='electrician')tool='<path d="M365 280l49-80 17 11-47 83z" fill="#9a653b"/><path d="M400 184l25-26 46 34-26 28z" fill="#b9c7d5" stroke="#64788f" stroke-width="7"/><path d="M417 287l43 45-12 13-43-45z" fill="#d94e3c"/><path d="M455 330l25 30-12 12-26-29z" fill="#d94e3c"/>';
+if(kind==='painter')tool='<path d="M382 210v122" stroke="#9b6a43" stroke-width="12" stroke-linecap="round"/><path d="M370 202h65v23h-65z" rx="8" fill="#39b8d1"/><path d="M365 194h76v15h-76z" rx="7" fill="#f4fbff"/><path d="M112 386h55v40h-55z" rx="8" fill="#fff" stroke="#d7dce4" stroke-width="7"/><path d="M112 386h55v14h-55z" fill="#f2bf38"/>';
+if(kind==='labour')tool='<path d="M381 245h34v123" fill="none" stroke="#9a7048" stroke-width="12" stroke-linecap="round"/><path d="M404 365l-20 26h72l-17-26z" fill="#a9b8c7" stroke="#78899b" stroke-width="7"/><path d="M404 235c-18-24 14-38 29-20 18-17 45 3 28 22l-28 22z" fill="#e5b84f" stroke="#ad7c29" stroke-width="6"/>';
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="'+kind+'">'+
+'<defs><linearGradient id="'+id+'bg" x2="1" y2="1"><stop stop-color="#fff3d4"/><stop offset="1" stop-color="'+p[0]+'" stop-opacity=".17"/></linearGradient>'+
+'<linearGradient id="'+id+'helmet" x2=".2" y2="1"><stop stop-color="#fff27b"/><stop offset=".48" stop-color="#ffd42d"/><stop offset="1" stop-color="#d99500"/></linearGradient>'+
+'<linearGradient id="'+id+'skin" x2=".8" y2="1"><stop stop-color="#d99a70"/><stop offset=".55" stop-color="#bd7952"/><stop offset="1" stop-color="#995a3c"/></linearGradient>'+
+'<linearGradient id="'+id+'shirt" x2=".2" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient>'+
+'<filter id="'+id+'shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter></defs>'+
+'<rect x="8" y="8" width="496" height="496" rx="76" fill="url(#'+id+'bg)"/><circle cx="412" cy="98" r="56" fill="#fff" opacity=".28"/>'+
+'<ellipse cx="256" cy="465" rx="142" ry="22" fill="#24364a" opacity=".15" filter="url(#'+id+'shadow)"/>'+
+'<path d="M172 315c-38 13-64 54-65 100-1 21 15 35 31 24 12-8 12-34 22-53l43-29z" fill="url(#'+id+'skin)"/><path d="M338 314c38 13 64 54 65 100 1 21-15 35-31 24-12-8-12-34-22-53l-43-29z" fill="url(#'+id+'skin)"/>'+
+'<path d="M155 315c20-31 55-43 101-43s81 12 101 43l18 122H137z" fill="url(#'+id+'shirt)"/><path d="M224 281l32 24 32-24-19 145h-26z" fill="#ffd84c"/><path d="M157 321q99-48 198 0" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="10"/>'+
+'<path d="M228 244h56v63q-28 25-56 0z" fill="#ad6b4b"/><ellipse cx="256" cy="190" rx="104" ry="116" fill="url(#'+id+'skin)"/><ellipse cx="154" cy="205" rx="18" ry="27" fill="#a96648"/><ellipse cx="358" cy="205" rx="18" ry="27" fill="#a96648"/>'+
+'<ellipse cx="218" cy="195" rx="12" ry="16" fill="#35251f"/><ellipse cx="294" cy="195" rx="12" ry="16" fill="#35251f"/><circle cx="222" cy="190" r="4" fill="#fff" opacity=".8"/><circle cx="298" cy="190" r="4" fill="#fff" opacity=".8"/><path d="M218 246q38 37 76 0" fill="none" stroke="#75432f" stroke-width="13" stroke-linecap="round"/>'+
+'<path d="M143 158c4-88 52-132 113-132s109 44 113 132q-112 50-226 0z" fill="url(#'+id+'helmet)" stroke="#d59600" stroke-width="7"/><path d="M132 151q124-35 248 0l-17 29q-107 29-214 0z" fill="#e5a900" stroke="#c58a00" stroke-width="6"/><path d="M194 67q62-37 124 0" fill="none" stroke="#fff6a5" stroke-width="12" stroke-linecap="round" opacity=".8"/><path d="M256 33v33" stroke="#f5c52a" stroke-width="11" stroke-linecap="round"/>'+
+'<circle cx="132" cy="423" r="20" fill="#bd7952"/><circle cx="380" cy="423" r="20" fill="#bd7952"/>'+tool+'</svg>';
+}
+
+const workerCategories=[["mason","राजमिस्त्री","ईंट-गारा"],["plumber","प्लंबर","पाइप फिटिंग"],["electrician","इलेक्ट्रीशियन","वायरिंग"],["painter","पेंटर","रंगाई-पुताई"],["labour","मजदूर","हेल्पर"]];
 const SUPABASE_URL = "https://ubndntvpxoermzvqvtsj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7eWoZgv-NtdkPjgnmMLytQ_-syOKqEE";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let user=null, profile=null, coords=null, demoMode=false;
-let demoJobs=[{id:"demo-1",contractor_id:"demo-contractor",title:"2 राजमिस्त्री चाहिए",description:"घर की दीवार का काम",skill:"राजमिस्त्री",workers_needed:2,wage_inr:700,work_date:dateToday(),district:"Amethi",location_text:"गौरीगंज, अमेठी",latitude:26.205,longitude:81.789,status:"open",applications:[]},{id:"demo-2",contractor_id:"demo-contractor",title:"खेत में काम के लिए मजदूर",description:"सुबह 8 बजे पहुँचना है",skill:"मजदूर",workers_needed:4,wage_inr:450,work_date:dateToday(),district:"Amethi",location_text:"जामो रोड, अमेठी",latitude:26.17,longitude:81.76,status:"open",applications:[]}];
+let user=null, profile=null, coords=null;
 function say(msg,type=""){const n=$("notice");n.textContent=msg;n.className="status "+type+(msg?"":" hidden");}
 function show(id,on=true){$(id).classList.toggle("hidden",!on);}
 function dateToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 $("workDate").min=dateToday();$("workDate").value=dateToday();
 document.querySelectorAll("[data-role-choice]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-role-choice]").forEach(x=>x.classList.toggle("active",x===b));$("role").value=b.dataset.roleChoice;show("skillsWrap",b.dataset.roleChoice==="worker");});
-function enterDemo(role){demoMode=true;user={id:role==="worker"?"demo-worker":"demo-contractor",phone:"डेमो मोड"};profile={id:user.id,role,full_name:role==="worker"?"काम दार":"ठेकेदार",phone:"डेमो मोड",district:"Amethi",skills:role==="worker"?["राजमिस्त्री"]:[],latitude:26.2,longitude:81.78};coords={latitude:26.2,longitude:81.78};show("auth",false);show("demoRole",false);show("profileSetup",false);show("dashboard",true);$("welcome").textContent="नमस्ते, "+profile.full_name;$("roleLabel").textContent=role==="worker"?"आपके हुनर के मुताबिक आसपास के काम":"अपनी ज़रूरत के लिए कामगार खोजें";show("contractorPanel",role==="contractor");$("listHeading").textContent=role==="contractor"?"मेरे पोस्ट किए काम":"आपके आसपास के काम";say("","");loadJobs();loadApplications();}
-$("openDemo").onclick=()=>{show("auth",false);show("demoRole",true);say(""," ");};$("demoWorker").onclick=()=>enterDemo("worker");$("demoContractor").onclick=()=>enterDemo("contractor");
 function getGPS(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(Error("इस ब्राउज़र में GPS उपलब्ध नहीं है।"));navigator.geolocation.getCurrentPosition(p=>resolve({latitude:p.coords.latitude,longitude:p.coords.longitude}),e=>reject(Error(e.message)),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});});}
 $("getLocation").onclick=async()=>{try{coords=await getGPS();$("locStatus").textContent=`लोकेशन मिली: ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`;say("लोकेशन मिल गई। प्रोफाइल सेव करें।","ok");}catch(e){say("लोकेशन नहीं मिली: "+e.message,"error");}};
 $("useJobLocation").onclick=async()=>{try{const c=await getGPS();$("jobLat").value=c.latitude;$("jobLng").value=c.longitude;say("काम की जगह के coordinates भर दिए गए।","ok");}catch(e){say("लोकेशन नहीं मिली: "+e.message,"error");}};
 $("sendOtp").onclick=async()=>{const phone=$("phone").value.trim();if(!/^\+[1-9]\d{7,14}$/.test(phone)){say("मोबाइल नंबर country code के साथ लिखें, जैसे +919876543210","error");return;}const {error}=await db.auth.signInWithOtp({phone});if(error){say("OTP नहीं भेजा गया: "+error.message+" — Supabase में Phone Auth/SMS provider सेटिंग जाँचें।","error");return;}show("otpBox");say("OTP भेजने का अनुरोध सफल हुआ। SMS में आया कोड भरें।","ok");};
 $("verifyOtp").onclick=async()=>{const phone=$("phone").value.trim(),token=$("otp").value.trim();const {data,error}=await db.auth.verifyOtp({phone,token,type:"sms"});if(error){say("OTP verify नहीं हुआ: "+error.message,"error");return;}user=data.user;await routeUser();};
-async function routeUser(){const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error){say("Profile पढ़ने में समस्या: "+error.message,"error");return;}if(!data){show("auth",false);show("dashboard",false);show("profileSetup");return;}profile=data;coords=(data.latitude!=null&&data.longitude!=null)?{latitude:data.latitude,longitude:data.longitude}:null;show("auth",false);show("profileSetup",false);show("dashboard");$("welcome").textContent="नमस्ते, "+data.full_name;$("roleLabel").textContent=data.role==="worker"?"आप काम दार हैं":data.role==="contractor"?"आप ठेकेदार हैं":"एडमिन भूमिका सेट नहीं है";show("contractorPanel",data.role==="contractor");$("listHeading").textContent=data.role==="contractor"?"मेरे पोस्ट किए काम":"आपके आसपास के काम";await loadJobs();await loadApplications();}
+async function routeUser(){const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error){say("Profile पढ़ने में समस्या: "+error.message,"error");return;}if(!data){show("auth",false);show("dashboard",false);show("profileSetup");return;}profile=data;coords=(data.latitude!=null&&data.longitude!=null)?{latitude:data.latitude,longitude:data.longitude}:null;show("auth",false);show("profileSetup",false);show("dashboard");$("welcome").textContent="नमस्ते, "+data.full_name;$("roleLabel").textContent=data.role==="worker"?"आप काम दार हैं":data.role==="contractor"?"आप ठेकेदार हैं":"एडमिन भूमिका सेट नहीं है";show("contractorPanel",data.role==="contractor");show("workerSkillGallery",data.role==="worker");if(data.role==="worker")renderSkillCards();$("listHeading").textContent=data.role==="contractor"?"मेरे पोस्ट किए काम":"आपके आसपास के काम";await loadJobs();await loadApplications();}
 $("saveProfile").onclick=async()=>{if(!user){say("पहले OTP से लॉगिन करें।","error");return;}const role=$("role").value,name=$("fullName").value.trim(),district=$("district").value,skill=$("skills").value;if(!name){say("अपना नाम भरें।","error");return;}if(role==="worker"&&!skill){say("अपना काम चुनें।","error");return;}if(!coords){try{coords=await getGPS();}catch(e){say("आगे बढ़ने से पहले लोकेशन की अनुमति दें। "+e.message,"error");return;}}const payload={id:user.id,role,full_name:name,phone:user.phone||$("phone").value.trim(),district,skills:role==="worker"?[skill]:[],latitude:coords.latitude,longitude:coords.longitude};const {error}=await db.from("profiles").insert(payload);if(error){say("प्रोफाइल सेव नहीं हुई: "+error.message,"error");return;}say("प्रोफाइल सेव हो गई।","ok");await routeUser();};
-$("postJob").onclick=async()=>{if(!profile||profile.role!=="contractor")return;const title=$("jobTitle").value.trim(),lat=Number($("jobLat").value),lng=Number($("jobLng").value),needed=Number($("workersNeeded").value),wage=Number($("wage").value),date=$("workDate").value,loc=$("jobLocation").value.trim();if(!title||!loc||!date||!Number.isFinite(lat)||!Number.isFinite(lng)||!$("jobLat").value||!$("jobLng").value){say("काम का नाम, जगह, तारीख और GPS coordinates भरें।","error");return;}if(needed<1||needed>100||wage<0||date<dateToday()||!["Amethi","Sultanpur"].includes($("jobDistrict").value)){say("कृपया लोगों की संख्या, मजदूरी, तारीख और जिला सही भरें।","error");return;}const payload={contractor_id:user.id,title,description:$("jobDescription").value.trim(),skill:$("jobSkill").value,workers_needed:needed,wage_inr:wage,work_date:date,district:$("jobDistrict").value,location_text:loc,latitude:lat,longitude:lng,status:"open"};if(demoMode){const demoPayload={...payload,id:"demo-"+Date.now(),applications:[]};demoJobs.unshift(demoPayload);say("","");$("jobTitle").value="";await loadJobs();return;}const {error}=await db.from("jobs").insert(payload);if(error){say("काम पोस्ट नहीं हुआ: "+error.message,"error");return;}say("काम पोस्ट हो गया।","ok");$("jobTitle").value="";await loadJobs();};
-async function loadJobs(){if(!profile)return;const host=$("jobsList");host.innerHTML="<p class='muted'>काम लोड हो रहे हैं…</p>";if(demoMode){let jobs=demoJobs.filter(j=>j.status==="open"&&j.work_date>=dateToday());if(profile.role==="contractor")jobs=demoJobs.filter(j=>j.contractor_id===user.id);else jobs=jobs.filter(j=>j.district===profile.district&&dist(coords.latitude,coords.longitude,j.latitude,j.longitude)<=10).map(j=>({...j,distance:dist(coords.latitude,coords.longitude,j.latitude,j.longitude)}));renderJobs(jobs,host);return;}let q=db.from("jobs").select("*").order("work_date",{ascending:true}).limit(50);if(profile.role==="contractor")q=q.eq("contractor_id",user.id);else q=q.eq("status","open").gte("work_date",dateToday()).eq("district",profile.district);const {data,error}=await q;if(error){host.textContent="काम लोड नहीं हुए: "+error.message;return;}let jobs=data||[];if(profile.role==="worker"&&coords){jobs=jobs.map(j=>({...j,distance:dist(coords.latitude,coords.longitude,j.latitude,j.longitude)})).filter(j=>j.distance<=10).sort((a,b)=>a.distance-b.distance);}renderJobs(jobs,host);}
-function renderJobs(jobs,host){if(!jobs.length){host.innerHTML="<p class='muted'>अभी कोई matching काम नहीं मिला। बाद में फिर देखें।</p>";return;}host.innerHTML="";for(const j of jobs){const div=document.createElement("div");div.className="job";const distance=j.distance==null?"":`<span class="pill">${j.distance.toFixed(1)} किमी दूर</span>`;const maps=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(j.latitude+","+j.longitude)}&travelmode=driving`;div.innerHTML=`<h3></h3><div class="pay"></div><span class="pill"></span><span class="pill"></span><span class="pill"></span>${distance}<p class="muted"></p><a target="_blank" rel="noopener" href="${maps}">Google Maps पर रास्ता देखें</a><div class="action"></div>`;div.querySelector("h3").textContent=j.title;div.querySelector(".pay").textContent="₹"+j.wage_inr+" / दिन";const pills=div.querySelectorAll(".pill");pills[0].textContent=j.skill;pills[1].textContent=j.workers_needed+" लोग चाहिए";pills[2].textContent=j.work_date+" · "+j.district;div.querySelector("p").textContent=j.location_text+(j.description?" — "+j.description:"");if(profile.role==="worker"){const b=document.createElement("button");b.textContent="यह काम स्वीकार करें";b.onclick=()=>applyJob(j.id);div.querySelector(".action").appendChild(b);}host.appendChild(div);}}
+$("postJob").onclick=async()=>{if(!profile||profile.role!=="contractor")return;const title=$("jobTitle").value.trim(),lat=Number($("jobLat").value),lng=Number($("jobLng").value),needed=Number($("workersNeeded").value),wage=Number($("wage").value),date=$("workDate").value,loc=$("jobLocation").value.trim();if(!title||!loc||!date||!Number.isFinite(lat)||!Number.isFinite(lng)||!$("jobLat").value||!$("jobLng").value){say("काम का नाम, जगह, तारीख और GPS coordinates भरें।","error");return;}if(needed<1||needed>100||wage<0||date<dateToday()||!["Amethi","Sultanpur"].includes($("jobDistrict").value)){say("कृपया लोगों की संख्या, मजदूरी, तारीख और जिला सही भरें।","error");return;}const payload={contractor_id:user.id,title,description:$("jobDescription").value.trim(),skill:$("jobSkill").value,workers_needed:needed,wage_inr:wage,work_date:date,district:$("jobDistrict").value,location_text:loc,latitude:lat,longitude:lng,status:"open"};const {error}=await db.from("jobs").insert(payload);if(error){say("काम पोस्ट नहीं हुआ: "+error.message,"error");return;}say("काम पोस्ट हो गया।","ok");$("jobTitle").value="";await loadJobs();};
+function renderSkillCards(){const host=$("skillCards");if(!host||!profile)return;host.innerHTML="";for(const [kind,skill,sub] of workerCategories){const b=document.createElement("button");b.type="button";b.className="skill-card"+((profile.skills||[]).includes(skill)?" selected":"");const art=document.createElement("div");art.className="skill-art";art.innerHTML=characterSvg(kind);const caption=document.createElement("div");caption.className="skill-caption";const name=document.createElement("span");name.textContent=skill;const tag=document.createElement("small");tag.textContent=sub;caption.append(name,tag);b.append(art,caption);b.onclick=()=>toggleWorkerSkill(skill);host.appendChild(b);}}
+async function toggleWorkerSkill(skill){const current=new Set(profile.skills||[]);if(current.has(skill))current.delete(skill);else current.add(skill);if(current.size===0){say("कम से कम एक हुनर चुनें।","error");return;}const next=[...current];const {error}=await db.from("profiles").update({skills:next}).eq("id",user.id);if(error){say("हुनर अपडेट नहीं हुआ: "+error.message,"error");return;}profile.skills=next;renderSkillCards();say("हुनर अपडेट हो गया। अब matching काम दिखेंगे।","ok");await loadJobs();}
+async function loadJobs(){if(!profile)return;const host=$("jobsList");host.innerHTML="<p class='muted'>काम लोड हो रहे हैं…</p>";let q=db.from("jobs").select("*").order("work_date",{ascending:true}).limit(50);if(profile.role==="contractor")q=q.eq("contractor_id",user.id);else q=q.eq("status","open").gte("work_date",dateToday()).eq("district",profile.district);const {data,error}=await q;if(error){host.textContent="काम लोड नहीं हुए: "+error.message;return;}let jobs=data||[];if(profile.role==="worker"&&coords){jobs=jobs.map(j=>({...j,distance:dist(coords.latitude,coords.longitude,j.latitude,j.longitude)})).filter(j=>j.distance<=7 && (profile.skills||[]).includes(j.skill)).sort((a,b)=>a.distance-b.distance);}renderJobs(jobs,host);}
+function renderJobs(jobs,host){if(!jobs.length){host.innerHTML="<p class='muted'>अभी कोई matching काम नहीं मिला। बाद में फिर देखें।</p>";return;}host.innerHTML="";for(const j of jobs){const div=document.createElement("div");div.className="job";const distance=j.distance==null?"":`<span class="pill">${j.distance.toFixed(1)} किमी दूर</span>`;const maps=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(j.latitude+","+j.longitude)}&travelmode=driving`;div.innerHTML=`<h3></h3><div class="pay"></div><span class="pill"></span><span class="pill"></span><span class="pill"></span>${distance}<p class="muted"></p><a target="_blank" rel="noopener" href="${maps}">Google Maps पर रास्ता देखें</a><div class="action"></div>`;div.querySelector("h3").textContent=j.title;div.querySelector(".pay").textContent="₹"+j.wage_inr+" / दिन";const pills=div.querySelectorAll(".pill");pills[0].textContent=j.skill;pills[1].textContent=j.workers_needed+" लोग चाहिए";pills[2].textContent=j.work_date+" · "+j.district;div.querySelector("p").textContent=j.location_text+(j.description?" — "+j.description:"");if(profile.role==="worker"){const b=document.createElement("button");b.textContent="इस काम के लिए आवेदन करें";b.onclick=()=>applyJob(j.id);div.querySelector(".action").appendChild(b);}host.appendChild(div);}}
 function dist(lat1,lon1,lat2,lon2){const r=x=>x*Math.PI/180;const dlat=r(lat2-lat1),dlon=r(lon2-lon1);const a=Math.sin(dlat/2)**2+Math.cos(r(lat1))*Math.cos(r(lat2))*Math.sin(dlon/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
-async function applyJob(jobId){if(demoMode){const j=demoJobs.find(x=>x.id===jobId);if(!j){say("डेमो काम नहीं मिला।","error");return;}if(!j.applications)j.applications=[];if(j.applications.includes(user.id)){say("आप इस डेमो काम पर पहले आवेदन कर चुके हैं।","error");return;}j.applications.push(user.id);say("","");await loadJobs();await loadApplications();return;}const {error}=await db.from("job_applications").insert({job_id:jobId,worker_id:user.id,status:"accepted"});if(error){say("काम स्वीकार नहीं हुआ: "+error.message,"error");return;}say("काम स्वीकार करने का आवेदन सेव हो गया।","ok");await loadJobs();await loadApplications();}
-async function loadApplications(){const host=$("myApplications");if(demoMode){const rows=demoJobs.filter(j=>profile.role==="worker"?(j.applications||[]).includes(user.id):j.contractor_id===user.id&&((j.applications||[]).length>0));if(!rows.length){host.textContent="अभी कोई आवेदन नहीं है।";return;}host.innerHTML="";for(const j of rows){const d=document.createElement("div");d.className="job";d.textContent=`${j.title} · ₹${j.wage_inr}/दिन · ${j.work_date} · आवेदन: ${(j.applications||[]).length}`;host.appendChild(d);}return;}let q;if(profile.role==="worker"){q=db.from("job_applications").select("id,status,created_at,jobs(title,wage_inr,work_date,location_text)").eq("worker_id",user.id).order("created_at",{ascending:false});}else{q=db.from("job_applications").select("id,status,created_at,jobs!inner(title,wage_inr,work_date,location_text,contractor_id)").eq("jobs.contractor_id",user.id).order("created_at",{ascending:false});}const {data,error}=await q;if(error){host.textContent="आवेदन लोड नहीं हुए: "+error.message;return;}if(!data?.length){host.textContent="अभी कोई आवेदन नहीं है।";return;}host.innerHTML="";for(const a of data){const d=document.createElement("div");d.className="job";const j=a.jobs||{};d.textContent=`${j.title||"काम"} · ₹${j.wage_inr||0}/दिन · ${j.work_date||""} · स्थिति: ${a.status}`;host.appendChild(d);}}
+async function applyJob(jobId){const {error}=await db.rpc("apply_for_job",{p_job_id:jobId});if(error){say("आवेदन दर्ज नहीं हुआ: "+error.message,"error");return;}say("आपका आवेदन दर्ज हो गया। ठेकेदार की पुष्टि का इंतज़ार करें।","ok");await loadJobs();await loadApplications();}
+async function loadApplications(){const host=$("myApplications");let q;if(profile.role==="worker"){q=db.from("job_applications").select("id,status,created_at,jobs(title,wage_inr,work_date,location_text)").eq("worker_id",user.id).order("created_at",{ascending:false});}else{q=db.from("job_applications").select("id,status,created_at,jobs!inner(title,wage_inr,work_date,location_text,contractor_id)").eq("jobs.contractor_id",user.id).order("created_at",{ascending:false});}const {data,error}=await q;if(error){host.textContent="आवेदन लोड नहीं हुए: "+error.message;return;}if(!data?.length){host.textContent="अभी कोई आवेदन नहीं है।";return;}host.innerHTML="";for(const a of data){const d=document.createElement("div");d.className="job";const j=a.jobs||{};d.textContent=`${j.title||"काम"} · ₹${j.wage_inr||0}/दिन · ${j.work_date||""} · स्थिति: ${a.status==="pending"?"आवेदन लंबित":a.status==="confirmed"?"काम की पुष्टि":a.status==="rejected"?"अस्वीकृत":a.status}`;if(profile.role==="contractor"&&a.status==="pending"){const actions=document.createElement("div");actions.className="row";const confirm=document.createElement("button");confirm.textContent="काम के लिए चुनें";confirm.onclick=()=>reviewApplication(a.id,"confirmed");const reject=document.createElement("button");reject.className="ghost";reject.textContent="अस्वीकार करें";reject.onclick=()=>reviewApplication(a.id,"rejected");actions.append(confirm,reject);d.appendChild(actions);}host.appendChild(d);}}
+async function reviewApplication(applicationId,status){const {error}=await db.from("job_applications").update({status}).eq("id",applicationId);if(error){say("आवेदन अपडेट नहीं हुआ: "+error.message,"error");return;}say(status==="confirmed"?"कामगार की पुष्टि हो गई।":"आवेदन अस्वीकार कर दिया गया।","ok");await loadApplications();}
 $("refreshJobs").onclick=async()=>{if(profile?.role==="worker"){try{coords=await getGPS();const {error}=await db.from("profiles").update({latitude:coords.latitude,longitude:coords.longitude}).eq("id",user.id);if(error){say("लोकेशन अपडेट नहीं हुई: "+error.message,"error");return;}}catch(e){say("लोकेशन नहीं मिली: "+e.message,"error");return;}}await loadJobs();};
-$("logout").onclick=async()=>{if(!demoMode)await db.auth.signOut();demoMode=false;user=null;profile=null;coords=null;show("dashboard",false);show("profileSetup",false);show("demoRole",false);show("auth");show("otpBox",false);say("आप लॉगआउट हो गए हैं।");};
+$("logout").onclick=async()=>{await db.auth.signOut();user=null;profile=null;coords=null;show("dashboard",false);show("profileSetup",false);show("auth");show("otpBox",false);say("आप लॉगआउट हो गए हैं।");};
 (async()=>{const {data}=await db.auth.getSession();if(data.session){user=data.session.user;await routeUser();}})();
 </script>
 </body></html>
