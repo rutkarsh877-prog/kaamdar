@@ -46,8 +46,22 @@ footer{text-align:center;padding:20px 8px;color:#8b8a7e;font-size:11px}
 @media(max-width:430px){.wrap{padding:0 11px 30px}header{margin:0 -11px}.hero{grid-template-columns:1fr 38%;min-height:166px}.hero-copy{padding:17px 5px 17px 14px}.hero-art{min-height:166px}.hero h1{font-size:23px}.hero p{font-size:12px}.panel{padding:14px;border-radius:18px}.category-art{height:125px}.category-art svg{height:119px}.stats{gap:6px}.stat{padding:10px 7px}.stat strong{font-size:18px}.stat span{font-size:9px}.formgrid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* Static preview: keep the approved layout and illustrations, remove motion effects. */
-*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* Gentle character-led motion inspired by the supplied 3D reference. Keep layout stable and controls calm. */
+.mascot{animation:mascotFloat 3.2s ease-in-out infinite}
+.category-art svg{animation:characterFloat 3.6s ease-in-out infinite;transform-origin:50% 90%}
+.category:nth-child(2) .category-art svg{animation-delay:.35s}
+.category:nth-child(3) .category-art svg{animation-delay:.7s}
+.category:nth-child(4) .category-art svg{animation-delay:1.05s}
+.category:nth-child(5) .category-art svg{animation-delay:1.4s}
+.category{transition:box-shadow .2s ease,transform .2s ease}
+.category:active{transform:translateY(1px) scale(.99)}
+.btn{transition:filter .16s ease,transform .16s ease,box-shadow .16s ease}
+.btn:active{transform:translateY(2px)}
+.view{animation:screenEnter .32s ease both}
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes characterFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1deg)}}
+@keyframes screenEnter{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
