@@ -50,6 +50,7 @@ declare
   v_job public.jobs%rowtype;
   v_application_id uuid;
   v_distance double precision;
+  v_haversine double precision;
   v_taken integer;
 begin
   if v_user_id is null then
@@ -78,16 +79,21 @@ begin
     raise exception 'Job is not available';
   end if;
 
+  if v_job.latitude is null or v_job.longitude is null then
+    raise exception 'Job location is required';
+  end if;
+
   if v_job.district <> v_profile.district
-     or not (v_job.skill = any(v_profile.skills)) then
+     or not (v_job.skill = any(coalesce(v_profile.skills, array[]::text[]))) then
     raise exception 'This job does not match your district or skill';
   end if;
 
-  v_distance := 6371 * 2 * asin(sqrt(
+  v_haversine := least(1.0, greatest(0.0,
     power(sin(radians(v_job.latitude - v_profile.latitude) / 2), 2) +
     cos(radians(v_profile.latitude)) * cos(radians(v_job.latitude)) *
     power(sin(radians(v_job.longitude - v_profile.longitude) / 2), 2)
   ));
+  v_distance := 6371 * 2 * atan2(sqrt(v_haversine), sqrt(1 - v_haversine));
 
   if v_distance > 7 then
     raise exception 'Job is outside the 7 km pilot radius';
@@ -121,6 +127,70 @@ using (exists (
   select 1 from public.jobs j
   where j.id = job_applications.job_id and j.contractor_id = auth.uid()
 ))
+with check (
+  status in ('confirmed', 'rejected')
+  and exists (
+    select 1 from public.jobs j
+    where j.id = job_applications.job_id and j.contractor_id = auth.uid()
+  )
+);
+
+-- Enforce immutable application ownership and narrowly-scoped status transitions.
+create or replace function public.guard_job_application_update()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_job_contractor uuid;
+  v_actor_role text;
+begin
+  if auth.uid() is null then
+    raise exception 'Authenticated user required';
+  end if;
+
+  if new.job_id is distinct from old.job_id
+     or new.worker_id is distinct from old.worker_id
+     or new.created_at is distinct from old.created_at then
+    raise exception 'Application identity fields cannot be changed';
+  end if;
+
+  if auth.uid() = old.worker_id then
+    if old.status not in ('pending','accepted') or new.status <> 'withdrawn' then
+      raise exception 'Workers may only withdraw their own active application';
+    end if;
+    return new;
+  end if;
+
+  select role into v_actor_role from public.profiles where id = auth.uid();
+  select contractor_id into v_job_contractor from public.jobs where id = old.job_id;
+  if v_actor_role <> 'contractor' or v_job_contractor is distinct from auth.uid() then
+    raise exception 'Only the job owner may review applicants';
+  end if;
+  if old.status <> 'pending' or new.status not in ('confirmed','rejected') then
+    raise exception 'Only pending applications may be confirmed or rejected';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists job_applications_guard_update on public.job_applications;
+create trigger job_applications_guard_update
+before update on public.job_applications
+for each row execute function public.guard_job_application_update();
+
+drop policy if exists "contractors review own job applicants" on public.job_applications;
+create policy "contractors review own job applicants"
+on public.job_applications
+for update to authenticated
+using (
+  status = 'pending'
+  and exists (
+    select 1 from public.jobs j
+    where j.id = job_applications.job_id and j.contractor_id = auth.uid()
+  )
+)
 with check (
   status in ('confirmed', 'rejected')
   and exists (
